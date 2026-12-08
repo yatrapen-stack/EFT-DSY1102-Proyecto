@@ -1,0 +1,68 @@
+GESTOR DE GIMNASIO - JavaFX + MySQL
+====================================
+
+CÓMO EJECUTARLO
+---------------
+1. Ejecuta scripts/gimnasio_mysql.sql en MySQL (crea la BD "gimnasio", las tablas
+   y datos de ejemplo). Si ya tenías una versión anterior, vuelve a ejecutarlo:
+   las tablas cambiaron.
+2. Abre ConexionBD.java y ajusta USUARIO y CLAVE a los de tu MySQL.
+3. Abre la carpeta del proyecto en IntelliJ (File > Open > pom.xml > Open as Project)
+   y espera a que Maven descargue las dependencias. Requiere JDK 21.
+4. Ejecuta la clase cl.gym.Launcher (o mvn javafx:run).
+
+ESTRUCTURA
+----------
+cl.gym
+  Launcher, App              Inicio de la aplicación.
+  model/                     Cliente (abstracta), ClienteDefinicion, ClienteMantencion,
+                             ClienteVolumen.
+                             Membresia (abstracta), MembresiaBasica, MembresiaPremium,
+                             EstadoMembresia (Pendiente, Activa, Vencida).
+  dao/                       ClienteDAO + ClienteDAOImpl, MembresiaDAO + MembresiaDAOImpl
+                             (JDBC MySQL), PersistenciaException.
+  conexion/ConexionBD        Datos de conexión (URL, USUARIO, CLAVE).
+  controller/                MainController (ventana con pestañas), ClientesController,
+                             MembresiasController, Mensajes (mensajes de colores).
+resources/cl/gym/view
+  main-view.fxml             Ventana principal con dos pestañas.
+  clientes-view.fxml         Pestaña Clientes.
+  membresias-view.fxml       Pestaña Membresías.
+scripts/gimnasio_mysql.sql   Base de datos.
+(Los FXML se editan con Scene Builder.)
+
+CLIENTES
+--------
+Datos: nombre, edad (14-90), sexo (Masculino/Femenino), altura (en metros o cm),
+peso (30-300 kg), días de entrenamiento por semana (1-7) y objetivo.
+Identificador: número entero autoincremental (MySQL), desde 1.
+
+CÁLCULO DE CALORÍAS (se guarda en la BD al registrar: calorias_min y calorias_max)
+---------------------------------------------------------------------------------
+1. TMB (Mifflin-St Jeor): 10*peso + 6,25*altura(cm) - 5*edad + 5 (hombre) / -161 (mujer)
+2. Mantención = TMB x factor de actividad según los días de entrenamiento:
+      1-2 días: 1,375   |   3-5 días: 1,55   |   6-7 días: 1,725
+3. Calorías según el objetivo (redondeadas de 50 en 50):
+      Definición:  mantención -20% a -15%
+      Mantención:  mantención sin ajuste
+      Volumen:     mantención +10% a +15%
+
+Ejemplo: Hombre, 20 años, 1,69 m, 62 kg, Volumen, 3-5 días = 2.700 - 2.800 kcal.
+Son valores referenciales; no reemplazan a un nutricionista.
+
+MEMBRESÍAS
+----------
+Tipos:    Básica  - permite ir hasta 3 días por semana - $25.000 al mes
+          Premium - permite ir los 7 días de la semana - $40.000 al mes
+Estados, en orden:  Pendiente -> Activa -> Vencida
+  - Al registrarla nace Pendiente y dura un mes desde hoy.
+  - Botón "Activar" (Pendiente -> Activa) y "Marcar vencida" (Activa -> Vencida).
+
+REGLAS
+------
+R2  Máximo 12 membresías por cliente, y solo una Activa a la vez.
+R3  Capacidad máxima del gimnasio: 50 clientes en total, sin importar su objetivo.
+    Además, los días de entrenamiento del cliente no pueden superar los días que
+    permite su membresía (Básica: 3). Se valida al registrar la membresía y al
+    editar al cliente.
+Al eliminar un cliente se eliminan también sus membresías.

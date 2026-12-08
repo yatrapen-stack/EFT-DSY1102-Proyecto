@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+
+<TabPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+         fx:controller="cl.gym.controller.MainController"
+         tabClosingPolicy="UNAVAILABLE" prefWidth="1150" prefHeight="620">
+    <tabs>
+        <Tab text="Clientes">
+            <fx:include source="clientes-view.fxml"/>
+        </Tab>
+        <Tab fx:id="tabMembresias" text="Membresías">
+            <fx:include fx:id="vistaMembresias" source="membresias-view.fxml"/>
+        </Tab>
+    </tabs>
+</TabPane>
