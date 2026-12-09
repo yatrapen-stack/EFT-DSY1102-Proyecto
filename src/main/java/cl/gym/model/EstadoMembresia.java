@@ -22,7 +22,7 @@ public enum EstadoMembresia {
         return id;
     }
 
-    /** @return el estado que sigue en el orden; la membresía vencida no tiene siguiente. */
+    //el estado que sigue en el orden; la membresía vencida no tiene siguiente
     public EstadoMembresia siguiente() {
         if (this == VENCIDA) {
             throw new IllegalStateException("La membresía ya está vencida y no puede avanzar de estado.");
