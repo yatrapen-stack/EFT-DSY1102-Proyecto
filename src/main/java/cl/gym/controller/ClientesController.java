@@ -276,3 +276,4 @@ public class ClientesController {
         return cliente.getNombre() + " (" + cliente.getObjetivo() + ")";
     }
 }
+
