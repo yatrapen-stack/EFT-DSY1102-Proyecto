@@ -28,4 +28,6 @@ public class ClienteMantencion extends Cliente {
     protected double getFactorMaximo() {
         return FACTOR_MAXIMO;
     }
+
+
 }
