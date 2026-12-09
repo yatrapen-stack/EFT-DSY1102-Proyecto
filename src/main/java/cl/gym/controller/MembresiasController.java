@@ -254,4 +254,5 @@ public class MembresiasController {
         return String.format(LOCALE_CL, "Membresía %s: permite ir hasta %d días por semana. Valor: $%,d al mes.",
                 tipo, dias, valor);
     }
+
 }
