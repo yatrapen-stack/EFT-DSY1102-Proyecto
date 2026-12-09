@@ -75,8 +75,11 @@ public abstract class Membresia {
         this.estado = estado;
     }
 
+
     /** Pasa al estado siguiente: Pendiente -> Activa -> Vencida. */
-    public void avanzarEstado() {
+    public void avanzarEstado(
+
+    ) {
         this.estado = estado.siguiente();
     }
 

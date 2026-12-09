@@ -179,6 +179,4 @@ public abstract class Cliente {
 
     /** @return objetivo del cliente: "Definición", "Mantención" o "Volumen". */
     public abstract String getObjetivo();
-
-
 }
