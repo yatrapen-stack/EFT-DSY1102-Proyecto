@@ -27,4 +27,5 @@ final class Mensajes {
                 + "; -fx-border-color: " + borde + "; -fx-text-fill: " + texto + ";");
         etiqueta.setText(mensaje);
     }
+
 }
