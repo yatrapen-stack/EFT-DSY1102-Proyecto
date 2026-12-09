@@ -19,3 +19,4 @@ public interface MembresiaDAO {
 
     void eliminar(int id) throws PersistenciaException;
 }
+
