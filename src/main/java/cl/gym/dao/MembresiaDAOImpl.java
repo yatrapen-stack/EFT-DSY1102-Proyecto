@@ -147,3 +147,4 @@ public class MembresiaDAOImpl implements MembresiaDAO {
         return membresia instanceof MembresiaPremium ? TIPO_PREMIUM : TIPO_BASICA;
     }
 }
+
