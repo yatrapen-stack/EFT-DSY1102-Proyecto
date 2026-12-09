@@ -6,6 +6,7 @@ package cl.gym.model;
  */
 public abstract class Cliente {
 
+    //variables
     public static final String MASCULINO = "Masculino";
     public static final String FEMENINO = "Femenino";
 
@@ -28,7 +29,7 @@ public abstract class Cliente {
     private double altura;
     private double peso;
     private int diasEntrenamiento;
-
+//contructor
     protected Cliente(String nombre, int edad, String sexo, double altura, double peso, int diasEntrenamiento) {
         setNombre(nombre);
         setEdad(edad);
@@ -37,7 +38,7 @@ public abstract class Cliente {
         setPeso(peso);
         setDiasEntrenamiento(diasEntrenamiento);
     }
-
+    //get y set
     public int getId() {
         return id;
     }
@@ -48,7 +49,6 @@ public abstract class Cliente {
         }
         this.id = id;
     }
-
     public String getNombre() {
         return nombre;
     }
@@ -57,9 +57,7 @@ public abstract class Cliente {
         if (nombre == null || nombre.isBlank()) {
             throw new IllegalArgumentException("El nombre del cliente no puede estar vacío.");
         }
-        this.nombre = nombre.trim();
-    }
-
+        this.nombre = nombre.trim();}
     public int getEdad() {
         return edad;
     }
@@ -68,9 +66,7 @@ public abstract class Cliente {
         if (edad < EDAD_MINIMA || edad > EDAD_MAXIMA) {
             throw new IllegalArgumentException("La edad debe estar entre " + EDAD_MINIMA + " y " + EDAD_MAXIMA + " años.");
         }
-        this.edad = edad;
-    }
-
+        this.edad = edad;}
     public String getSexo() {
         return sexo;
     }
@@ -82,7 +78,7 @@ public abstract class Cliente {
         this.sexo = sexo;
     }
 
-    /** @return altura en centímetros. */
+    // altura en centímetros.
     public double getAltura() {
         return altura;
     }
@@ -94,7 +90,7 @@ public abstract class Cliente {
         this.altura = altura;
     }
 
-    /** @return peso en kilogramos. */
+    //peso en kilogramos
     public double getPeso() {
         return peso;
     }
@@ -106,7 +102,7 @@ public abstract class Cliente {
         this.peso = peso;
     }
 
-    /** @return días de entrenamiento por semana (1 a 7). */
+    //días de entrenamiento por semana
     public int getDiasEntrenamiento() {
         return diasEntrenamiento;
     }
@@ -118,13 +114,13 @@ public abstract class Cliente {
         this.diasEntrenamiento = diasEntrenamiento;
     }
 
-    /** @return índice de masa corporal (kg / m²). */
+    //índice de masa corporal (kg / m²)
     public double calcularIMC() {
         double metros = altura / 100.0;
         return peso / (metros * metros);
     }
 
-    /** @return categoría según el valor del IMC. */
+    //categoría según el valor del IMC
     public String getCategoriaIMC() {
         double imc = calcularIMC();
         if (imc < 18.5) {
@@ -151,7 +147,6 @@ public abstract class Cliente {
         }
         return 1.725;
     }
-
     /** @return calorías de mantención: TMB x factor de actividad. */
     public double calcularGastoDiario() {
         return calcularTMB() * getFactorActividad();
@@ -178,5 +173,4 @@ public abstract class Cliente {
     }
 
     /** @return objetivo del cliente: "Definición", "Mantención" o "Volumen". */
-    public abstract String getObjetivo();
-}
+    public abstract String getObjetivo();}//fin class

@@ -76,24 +76,24 @@ public abstract class Membresia {
     }
 
 
-    /** Pasa al estado siguiente: Pendiente -> Activa -> Vencida. */
+    //Pasa al estado siguiente: Pendiente -> Activa -> Vencida.
     public void avanzarEstado(
 
     ) {
         this.estado = estado.siguiente();
     }
 
-    /** @return true si un cliente que entrena esa cantidad de días por semana cabe en esta membresía. */
+    //true si un cliente que entrena esa cantidad de días por semana cabe en esta membresía.
     public boolean permiteDias(int diasPorSemana) {
         return diasPorSemana <= getDiasPermitidos();
     }
 
-    /** @return tipo de membresía: "Básica" o "Premium". */
+    //tipo de membresía: "Básica" o "Premium".
     public abstract String getTipo();
 
-    /** @return días por semana que la membresía permite asistir al gimnasio. */
+    //días por semana que la membresía permite asistir al gimnasio.
     public abstract int getDiasPermitidos();
 
-    /** @return valor mensual en pesos. */
+    //valor mensual en pesos.
     public abstract int getValor();
 }

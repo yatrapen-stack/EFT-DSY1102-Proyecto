@@ -5,7 +5,7 @@ package cl.gym.model;
  * Calorías: mantención -20% a -15%.
  */
 public class ClienteDefinicion extends Cliente {
-
+    //constructores y variable
     public static final String OBJETIVO = "Definición";
     private static final double FACTOR_MINIMO = 0.80;
     private static final double FACTOR_MAXIMO = 0.85;
@@ -13,7 +13,7 @@ public class ClienteDefinicion extends Cliente {
     public ClienteDefinicion(String nombre, int edad, String sexo, double altura, double peso, int diasEntrenamiento) {
         super(nombre, edad, sexo, altura, peso, diasEntrenamiento);
     }
-
+    //gets
     @Override
     public String getObjetivo() {
         return OBJETIVO;
