@@ -1,9 +1,5 @@
 package cl.gym.controller;
 
-import cl.gym.dao.ClienteDAO;
-import cl.gym.dao.ClienteDAOImpl;
-import cl.gym.dao.MembresiaDAO;
-import cl.gym.dao.MembresiaDAOImpl;
 import cl.gym.dao.PersistenciaException;
 import cl.gym.model.Cliente;
 import cl.gym.model.ClienteDefinicion;
@@ -11,6 +7,10 @@ import cl.gym.model.ClienteMantencion;
 import cl.gym.model.ClienteVolumen;
 import cl.gym.model.EstadoMembresia;
 import cl.gym.model.Membresia;
+import cl.gym.repository.ClienteRepository;
+import cl.gym.repository.ClienteRepositoryImpl;
+import cl.gym.repository.MembresiaRepository;
+import cl.gym.repository.MembresiaRepositoryImpl;
 import javafx.beans.property.SimpleObjectProperty;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
@@ -26,8 +26,8 @@ import java.util.Locale;
 
 public class ClientesController {
 
-    private final ClienteDAO dao = new ClienteDAOImpl();
-    private final MembresiaDAO membresiaDao = new MembresiaDAOImpl();
+    private final ClienteRepository dao = new ClienteRepositoryImpl();
+    private final MembresiaRepository membresiaDao = new MembresiaRepositoryImpl();
 
     private static final Locale LOCALE_CL = Locale.forLanguageTag("es-CL");
 
