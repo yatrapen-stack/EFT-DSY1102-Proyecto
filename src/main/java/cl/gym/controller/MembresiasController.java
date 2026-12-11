@@ -22,10 +22,9 @@ import javafx.util.StringConverter;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
-import java.util.Map;
+
 
 public class MembresiasController {
 
@@ -35,8 +34,7 @@ public class MembresiasController {
     private static final Locale LOCALE_CL = Locale.forLanguageTag("es-CL");
     private static final DateTimeFormatter FECHA = DateTimeFormatter.ofPattern("dd-MM-yyyy");
 
-    /** id del cliente -> nombre, para mostrarlo en la tabla de membresías. */
-    private final Map<Integer, String> nombresClientes = new HashMap<>();
+
 
     // ----- Formulario -----
     @FXML private ComboBox<Cliente> cbCliente;
@@ -75,8 +73,7 @@ public class MembresiasController {
         actualizarDetalle(null);
 
         colId.setCellValueFactory(c -> new SimpleObjectProperty<>(c.getValue().getId()));
-        colCliente.setCellValueFactory(c -> new SimpleStringProperty(
-                nombresClientes.getOrDefault(c.getValue().getIdCliente(), "Cliente " + c.getValue().getIdCliente())));
+        colCliente.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getCliente().getNombre()));
         colTipo.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getTipo()));
         colDias.setCellValueFactory(c -> new SimpleObjectProperty<>(c.getValue().getDiasPermitidos()));
         colValor.setCellValueFactory(c -> new SimpleStringProperty(
@@ -93,10 +90,7 @@ public class MembresiasController {
     public void recargar() {
         try {
             List<Cliente> clientes = clienteDao.obtenerTodos();
-            nombresClientes.clear();
-            for (Cliente c : clientes) {
-                nombresClientes.put(c.getId(), c.getNombre());
-            }
+
 
             Integer idSeleccionado = cbCliente.getValue() == null ? null : cbCliente.getValue().getId();
             cbCliente.setItems(FXCollections.observableArrayList(clientes));
@@ -134,7 +128,7 @@ public class MembresiasController {
         }
 
         try {
-            Membresia membresia = crearMembresia(tipo, cliente.getId());
+            Membresia membresia = crearMembresia(tipo, cliente);
 
             // R2: máximo de membresías por cliente
             if (dao.obtenerPorCliente(cliente.getId()).size() >= Membresia.MAXIMO_POR_CLIENTE) {
@@ -172,7 +166,7 @@ public class MembresiasController {
             return;
         }
         try {
-            for (Membresia otra : dao.obtenerPorCliente(seleccionada.getIdCliente())) {
+            for (Membresia otra : dao.obtenerPorCliente(seleccionada.getCliente().getId()))  {
                 if (otra.getEstado() == EstadoMembresia.ACTIVA) {
                     Mensajes.error(lblMensaje, "El cliente ya tiene una membresía Activa. "
                             + "Márcala como vencida antes de activar otra.");
@@ -231,13 +225,13 @@ public class MembresiasController {
     // =====================================================================
 
     /** Crea una membresía Pendiente que dura un mes desde hoy. */
-    private Membresia crearMembresia(String tipo, int idCliente) {
+    private Membresia crearMembresia(String tipo, Cliente cliente) {
         LocalDate hoy = LocalDate.now();
         LocalDate termino = hoy.plusMonths(1);
         if (MembresiaPremium.TIPO.equals(tipo)) {
-            return new MembresiaPremium(idCliente, hoy, termino, EstadoMembresia.PENDIENTE);
+            return new MembresiaPremium(cliente, hoy, termino, EstadoMembresia.PENDIENTE);
         }
-        return new MembresiaBasica(idCliente, hoy, termino, EstadoMembresia.PENDIENTE);
+        return new MembresiaBasica(cliente, hoy, termino, EstadoMembresia.PENDIENTE);
     }
 
     private void actualizarDetalle(String tipo) {

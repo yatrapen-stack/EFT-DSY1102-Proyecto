@@ -1,6 +1,7 @@
 package cl.gym.dao;
 
 import cl.gym.conexion.ConexionBD;
+import cl.gym.model.Cliente;
 import cl.gym.model.EstadoMembresia;
 import cl.gym.model.Membresia;
 import cl.gym.model.MembresiaBasica;
@@ -14,7 +15,9 @@ import java.sql.SQLException;
 import java.sql.Statement;
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Implementación JDBC (MySQL) de las membresías. La columna id_tipo indica de qué subclase es cada fila
@@ -25,18 +28,22 @@ public class MembresiaDAOImpl implements MembresiaDAO {
     private static final int TIPO_BASICA = 1;
     private static final int TIPO_PREMIUM = 2;
 
+    private final ClienteDAO clienteDAO = new ClienteDAOImpl();
+
     private static final String SELECT = """
             SELECT id, id_cliente, id_tipo, id_estado, fecha_inicio, fecha_termino
             FROM membresia
             """;
 
+
     @Override
     public List<Membresia> obtenerTodos() throws PersistenciaException {
+        Map<Integer, Cliente> clientes = cargarClientes();
         try (Connection conn = ConexionBD.getConnection();
              PreparedStatement ps = conn.prepareStatement(SELECT + " ORDER BY id");
              ResultSet rs = ps.executeQuery()) {
 
-            return leer(rs);
+            return leer(rs, clientes);
 
         } catch (SQLException | IllegalArgumentException e) {
             throw new PersistenciaException("No fue posible obtener la lista de membresías desde la base de datos.", e);
@@ -45,12 +52,13 @@ public class MembresiaDAOImpl implements MembresiaDAO {
 
     @Override
     public List<Membresia> obtenerPorCliente(int idCliente) throws PersistenciaException {
+        Map<Integer, Cliente> clientes = cargarClientes();
         try (Connection conn = ConexionBD.getConnection();
              PreparedStatement ps = conn.prepareStatement(SELECT + " WHERE id_cliente = ? ORDER BY id")) {
 
             ps.setInt(1, idCliente);
             try (ResultSet rs = ps.executeQuery()) {
-                return leer(rs);
+                return leer(rs, clientes);
             }
 
         } catch (SQLException | IllegalArgumentException e) {
@@ -68,7 +76,7 @@ public class MembresiaDAOImpl implements MembresiaDAO {
         try (Connection conn = ConexionBD.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
 
-            ps.setInt(1, membresia.getIdCliente());
+            ps.setInt(1, membresia.getCliente().getId());
             ps.setInt(2, obtenerIdTipo(membresia));
             ps.setInt(3, membresia.getEstado().getId());
             ps.setDate(4, Date.valueOf(membresia.getFechaInicio()));
@@ -123,19 +131,27 @@ public class MembresiaDAOImpl implements MembresiaDAO {
         }
     }
 
-    private List<Membresia> leer(ResultSet rs) throws SQLException {
+    private Map<Integer, Cliente> cargarClientes() throws PersistenciaException {
+        Map<Integer, Cliente> mapa = new HashMap<>();
+        for (Cliente c : clienteDAO.obtenerTodos()) {
+            mapa.put(c.getId(), c);
+        }
+        return mapa;
+    }
+
+    private List<Membresia> leer(ResultSet rs, Map<Integer, Cliente> clientes) throws SQLException {
         List<Membresia> lista = new ArrayList<>();
         while (rs.next()) {
-            int idCliente = rs.getInt("id_cliente");
+            Cliente cliente = clientes.get(rs.getInt("id_cliente"));
             LocalDate inicio = rs.getDate("fecha_inicio").toLocalDate();
             LocalDate termino = rs.getDate("fecha_termino").toLocalDate();
             EstadoMembresia estado = EstadoMembresia.desdeId(rs.getInt("id_estado"));
 
             Membresia membresia;
             if (rs.getInt("id_tipo") == TIPO_PREMIUM) {
-                membresia = new MembresiaPremium(idCliente, inicio, termino, estado);
+                membresia = new MembresiaPremium(cliente, inicio, termino, estado);
             } else {
-                membresia = new MembresiaBasica(idCliente, inicio, termino, estado);
+                membresia = new MembresiaBasica(cliente, inicio, termino, estado);
             }
             membresia.setId(rs.getInt("id"));
             lista.add(membresia);

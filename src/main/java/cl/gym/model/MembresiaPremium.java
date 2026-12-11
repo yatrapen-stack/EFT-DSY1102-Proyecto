@@ -11,8 +11,8 @@ public class MembresiaPremium extends Membresia {
     public static final int DIAS_PERMITIDOS = 7;
     public static final int VALOR = 40000;
 
-    public MembresiaPremium(int idCliente, LocalDate fechaInicio, LocalDate fechaTermino, EstadoMembresia estado) {
-        super(idCliente, fechaInicio, fechaTermino, estado);
+    public MembresiaPremium(Cliente cliente, LocalDate fechaInicio, LocalDate fechaTermino, EstadoMembresia estado) {
+        super(cliente, fechaInicio, fechaTermino, estado);
     }
 
     @Override

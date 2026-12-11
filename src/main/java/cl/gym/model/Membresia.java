@@ -12,13 +12,13 @@ public abstract class Membresia {
     public static final int MAXIMO_POR_CLIENTE = 12;
 
     private int id;
-    private int idCliente;
+    private Cliente cliente;
     private LocalDate fechaInicio;
     private LocalDate fechaTermino;
     private EstadoMembresia estado;
 
-    protected Membresia(int idCliente, LocalDate fechaInicio, LocalDate fechaTermino, EstadoMembresia estado) {
-        setIdCliente(idCliente);
+    protected Membresia(Cliente cliente, LocalDate fechaInicio, LocalDate fechaTermino, EstadoMembresia estado) {
+        setCliente(cliente);
         setFechas(fechaInicio, fechaTermino);
         setEstado(estado);
     }
@@ -34,15 +34,15 @@ public abstract class Membresia {
         this.id = id;
     }
 
-    public int getIdCliente() {
-        return idCliente;
+    public Cliente getCliente() {
+        return cliente;
     }
 
-    public void setIdCliente(int idCliente) {
-        if (idCliente <= 0) {
+    public void setCliente(Cliente cliente) {
+        if (cliente == null || cliente.getId() <= 0) {
             throw new IllegalArgumentException("La membresía debe pertenecer a un cliente registrado.");
         }
-        this.idCliente = idCliente;
+        this.cliente = cliente;
     }
 
     public LocalDate getFechaInicio() {
